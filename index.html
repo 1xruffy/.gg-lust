@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>.gg/lust</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top left, #2a1a00, #000);
+    color: white;
+    overflow: hidden;
+}
+
+/* Stars */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.2;
+    animation: moveStars 60s linear infinite;
+}
+
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 40px;
+}
+
+.discord-btn {
+    background: #1e1e2f;
+    padding: 10px 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.discord-btn:hover {
+    background: #2c2c40;
+}
+
+.discord-btn img {
+    width: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    position: absolute;
+    left: 40px;
+    top: 120px;
+    width: 250px;
+}
+
+.search {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+.cart {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ffd000, #ffae00);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Main */
+.main {
+    margin-left: 350px;
+    margin-top: 120px;
+    padding: 20px;
+}
+
+.panel {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 30px;
+    width: 700px;
+    backdrop-filter: blur(10px);
+}
+
+.section {
+    margin-top: 20px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: rgba(255, 208, 0, 0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.fade {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">
+        <img src="assets/logo.png">
+        <h3>.gg/lust</h3>
+    </div>
+
+    <div class="discord-btn" onclick="openDiscord()">
+        <img src="assets/discord.png">
+        <span>Support</span>
+    </div>
+</div>
+
+<div class="sidebar">
+    <input class="search" placeholder="Search products...">
+    <button class="cart">Cart (0)</button>
+</div>
+
+<div class="main">
+    <div class="panel fade" id="home">
+        <h2>Live catalog</h2>
+        <div class="section">
+            <div class="card" onclick="openRivals()">
+                <h3>Rivals</h3>
+                <p>1 product</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel hidden" id="rivalsPage">
+        <h2>Rivals Account</h2>
+        <div class="section">
+            <div class="card" onclick="goToDiscord()">
+                <h3>Click Here To Buy Accounts</h3>
+                <p>Click to purchase</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openDiscord() {
+    window.open("https://discord.gg/MVHdqAs5", "_blank");
+}
+
+function openRivals() {
+    document.getElementById("home").classList.add("hidden");
+    const page = document.getElementById("rivalsPage");
+    page.classList.remove("hidden");
+    page.classList.add("fade");
+}
+
+function goToDiscord() {
+    window.location.href = "https://discord.com/channels/1487474972652732630/1487875010931458228";
+}
+</script>
+
+</body>
+</html>
